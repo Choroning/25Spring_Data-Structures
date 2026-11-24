@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-10-26
+> **Last Updated:** 2026-11-24
 
 ## Table of Contents
 
@@ -86,7 +86,7 @@
 
 ## 4. Course Policies
 
-- All homework and other information is announced on the Blackboard bulletin board (BBS) of the university portal system, and homework submissions must be uploaded to the Blackboard assignment menu by the deadlines.
+- All homework and other information is announced on the Blackboard bulletin board (BBS) of the university portal system.
 - Participation is important, so students are advised not to be absent from class.
 - **Support for Students with Disabilities:** Students with disabilities who have any difficulty attending class may ask the instructor for assistance at any time.
 - **Learning Ethics:** Students have the following general obligations in all processes of completing the curriculum, including attending lectures, preparing and submitting assignments, and taking exams.
