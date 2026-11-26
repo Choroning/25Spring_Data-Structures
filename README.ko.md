@@ -62,13 +62,13 @@
 
 ```plaintext
 25Spring_Data-Structures
-├── Lecture-Notes               강의별 강의 노트, 연습 문제, 풀이
-├── Coursework                  강의별 C++ 실습 코드, 과제, 텀 프로젝트
-├── images                      과제 해설의 그림
-├── Course-Information.ko.md    수업 운영 정보
+├── Lecture-Notes               Lecture notes, exercises, and solutions by lecture
+├── Coursework                  C++ lab code by lecture, homework, and term projects
+├── images                      Figures for the homework explanations
+├── Course-Information.ko.md    Course operations
 ├── Course-Information.md
-├── LICENSE                     문서 라이선스 (CC BY-NC-SA 4.0)
-├── LICENSE-CODE                코드 라이선스 (PolyForm Noncommercial 1.0.0)
+├── LICENSE                     Documentation license (CC BY-NC-SA 4.0)
+├── LICENSE-CODE                Code license (PolyForm Noncommercial 1.0.0)
 ├── README.ko.md
 └── README.md
 ```

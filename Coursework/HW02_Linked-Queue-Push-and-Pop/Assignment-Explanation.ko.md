@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 연결 큐의 두 표현(type 1, type 2)에서 링크의 방향과 `front`, `rear`의 위치를 설명할 수 있다
@@ -44,11 +44,11 @@
 ```text
 Coursework/HW02_Linked-Queue-Push-and-Pop/
 ├── Original/
-│   ├── Assignment.md       # 과제 안내문 (영어)
-│   └── Assignment.ko.md    # 과제 안내문 (한국어)
+│   ├── Assignment.md       # handout (English)
+│   └── Assignment.ko.md    # handout (Korean)
 └── Solution/
-    ├── Push-and-Pop.cpp    # push와 pop의 풀이
-    └── Test-Driver.cpp     # 두 함수를 실행하기 위한 테스트용 드라이버
+    ├── Push-and-Pop.cpp    # solution of push and pop
+    └── Test-Driver.cpp     # test driver that runs the two functions
 ```
 
 *그림 1. HW2 과제의 디렉토리 구성*
@@ -56,8 +56,8 @@ Coursework/HW02_Linked-Queue-Push-and-Pop/
 ```bash
 cd Coursework/HW02_Linked-Queue-Push-and-Pop/Solution
 g++ -std=c++17 -Wall -Wextra -pedantic -o hw2 Test-Driver.cpp
-./hw2           # 원소 200,000개로 측정한다 (20초 안팎 걸린다)
-./hw2 20000     # 원소 수를 인자로 바꿀 수 있다
+./hw2           # measures with 200,000 elements (takes about 20 seconds)
+./hw2 20000     # the number of elements can be changed with an argument
 ```
 
 > **참고:** `Test-Driver.cpp`는 두 함수를 컴파일하고 실행하기 위한 테스트용 드라이버이며, 측정 방법과 원소 수(200,000개)는 4.1절의 실행 화면을 따른다. 두 함수는 `#include`로 클래스 정의 안에 들어간다. 드라이버의 구성은 [HW2 코드 총정리](Code-Walkthrough.ko.md)에 있다.
@@ -127,9 +127,9 @@ graph TB
 ```cpp
 if (type == 1) {
     if (rear == nullptr) {
-        front = rear = newNode;       // 빈 큐: 새 노드가 전단이자 후단이다
+        front = rear = newNode;       // empty queue: the new node is both front and rear
     } else {
-        rear->link = newNode;         // 현재 후단이 새 노드를 가리킨다
+        rear->link = newNode;         // the current rear points to the new node
         rear       = newNode;
     }
 }
@@ -137,7 +137,7 @@ else {
     if (rear == nullptr) {
         front = rear = newNode;
     } else {
-        newNode->link = rear;         // 새 노드가 현재 후단을 가리킨다
+        newNode->link = rear;         // the new node points to the current rear
         rear          = newNode;
     }
 }
@@ -153,9 +153,9 @@ if (front == nullptr) return T();
 Node<T>* popNode = front;
 popData          = popNode->data;
 
-front = front->link;                  // 다음 노드가 새 전단이 된다
+front = front->link;                  // the next node becomes the new front
 if (front == nullptr)
-    rear = nullptr;                   // 마지막 원소를 꺼냈으면 후단도 비운다
+    rear = nullptr;                   // the last element was removed, so clear the rear too
 
 delete popNode;
 ```
@@ -169,17 +169,17 @@ if (front == nullptr) return T();
 
 popData = front->data;
 
-if (front == rear) {                  // 원소가 하나뿐이다
+if (front == rear) {                  // only one element
     delete front;
     front = rear = nullptr;
 } else {
     Node<T>* prev = rear;
-    while (prev->link != front)       // 링크가 전단인 노드를 후단부터 찾는다
+    while (prev->link != front)       // find, starting at the rear, the node whose link is the front
         prev = prev->link;
 
     delete front;
-    front      = prev;                // 그 노드가 새 전단이 된다
-    front->link = nullptr;            // 새 전단이 체인의 끝이다
+    front      = prev;                // that node becomes the new front
+    front->link = nullptr;            // the new front ends the chain
 }
 ```
 

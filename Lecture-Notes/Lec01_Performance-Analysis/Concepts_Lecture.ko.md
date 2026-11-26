@@ -146,15 +146,15 @@ Apple Silicon(arm64) macOS의 g++에서는 `long double`이 8바이트이고 나
 ### 2.5 예제: 배열 합계
 
 ```cpp
-// 공간 복잡도 분석
+// Space complexity analysis
 int sum(int a[], int n) {
     int total = 0;          // 1 int
     for (int i = 0; i < n; i++)  // 1 int (i)
         total += a[i];
     return total;
 }
-// S_p = 0 (n에 비례하는 추가 공간 없음)
-// 총합: O(1) 추가 공간 (입력 배열 제외)
+// S_p = 0 (no extra space proportional to n)
+// Total: O(1) extra space (ignoring input array)
 ```
 
 ### 2.6 재귀적 공간
@@ -164,8 +164,8 @@ int recursiveSum(int a[], int n) {
     if (n == 0) return 0;
     return a[n-1] + recursiveSum(a, n-1);
 }
-// 각 재귀 호출이 스택 공간을 사용
-// 재귀 깊이 = n
+// Each recursive call uses stack space
+// Depth of recursion = n
 // S_p = O(n)
 ```
 
@@ -226,11 +226,11 @@ int recursiveSum(int a[], int n) {
 **원소 하나의 삽입.** 정렬된 수열에 새 원소를 삽입하는 연산이 삽입 정렬의 기본 단계이다. 3, 6, 9, 14에 5를 삽입하면 3, 5, 6, 9, 14가 된다. 새 원소를 마지막 원소부터 차례로 비교하면서 새 원소보다 큰 원소를 오른쪽으로 한 칸씩 옮기고, 새 원소보다 크지 않은 원소를 만나면 그 바로 뒤의 빈자리에 새 원소를 넣는다. 모든 원소가 새 원소보다 커서 맨 앞 원소까지 옮겼으면 비어 있는 맨 앞자리에 새 원소를 넣는다.
 
 ```text
-3   6   9   14  _       (1) 5와 14를 비교한다: 5 < 14
-3   6   9   _   14      (2) 14를 오른쪽으로 옮긴다
-3   6   _   9   14      (3) 9를 오른쪽으로 옮긴다 (5 < 9)
-3   _   6   9   14      (4) 6을 오른쪽으로 옮긴다 (5 < 6), 5 < 3은 거짓이므로 멈춘다
-3   5   6   9   14      (5) 빈자리에 5를 넣는다
+3   6   9   14  _       (1) Compare 5 with 14: 5 < 14
+3   6   9   _   14      (2) Shift 14 right
+3   6   _   9   14      (3) Shift 9 right (5 < 9)
+3   _   6   9   14      (4) Shift 6 right (5 < 6); 5 < 3 is false, so stop
+3   5   6   9   14      (5) Insert 5 into the empty slot
 ```
 
 *그림 1. 정렬된 수열 3, 6, 9, 14에 5를 삽입하는 과정*
@@ -238,11 +238,11 @@ int recursiveSum(int a[], int n) {
 다음 코드는 새 값 `t`를 정렬된 `a[0:i-1]`(인덱스 0부터 i-1까지)에 삽입한다.
 
 ```cpp
-// t를 a[0:i-1]에 삽입한다 (t는 새 값)
+// insert t into a[0:i-1] (t is the new value)
 int j;
 for (j = i - 1; j >= 0 && t < a[j]; j--)
-    a[j + 1] = a[j];   // a[j]가 t보다 크면 오른쪽으로 한 칸 옮긴다
-a[j + 1] = t;          // 조건이 거짓이 되면 빈자리 a[j + 1]에 t를 넣는다
+    a[j + 1] = a[j];   // if a[j] is larger than t, shift it one position right
+a[j + 1] = t;          // when the condition becomes false, put t into the empty slot a[j + 1]
 ```
 
 그림 1의 예에서는 `i = 4`, `t = 5`이다. `j = 3, 2, 1`에서 `t < a[j]`가 참이므로 14, 9, 6을 옮기고, `j = 0`에서 `5 < 3`이 거짓이므로 반복을 끝내고 `a[1]`에 5를 넣는다.
@@ -250,9 +250,9 @@ a[j + 1] = t;          // 조건이 거짓이 되면 빈자리 a[j + 1]에 t를 
 **삽입 정렬.** 크기 1인 수열(첫 원소)에서 시작하여 나머지 원소를 하나씩 삽입한다. 7, 3, 5, 6, 1을 정렬하면 7에서 시작하여 3을 삽입하면 3, 7이, 5를 삽입하면 3, 5, 7이, 6을 삽입하면 3, 5, 6, 7이, 1을 삽입하면 1, 3, 5, 6, 7이 된다.
 
 ```cpp
-for (int i = 1; i < n; i++)   // n은 배열의 원소 수
+for (int i = 1; i < n; i++)   // n is the number of elements in array
 {
-    // a[i]를 a[0:i-1]에 삽입한다
+    // insert a[i] into a[0:i-1]
     int t = a[i];
     int j;
     for (j = i - 1; j >= 0 && t < a[j]; j--)
@@ -326,14 +326,14 @@ $$1 + 2 + 3 + \cdots + (n-1) = \frac{(n-1)n}{2}$$
 예를 들어 덧셈 100번, 뺄셈 100번, 곱셈 1000번처럼 횟수가 인스턴스 특성과 관계없이 정해진 계산은 한 단계로 셀 수 있다. 그러나 $n$번의 덧셈은 $n$에 따라 시간이 달라지므로 한 단계로 셀 수 없다.
 
 ```cpp
-// 단계 계수 예제: 행렬 덧셈
+// Step count example: Matrix Addition
 void matrixAdd(int A[][MAX], int B[][MAX], int C[][MAX], int n) {
-    for (int i = 0; i < n; i++)         // n+1 회
-        for (int j = 0; j < n; j++)     // n(n+1) 회
-            C[i][j] = A[i][j] + B[i][j]; // n^2 회
+    for (int i = 0; i < n; i++)         // n+1 times
+        for (int j = 0; j < n; j++)     // n(n+1) times
+            C[i][j] = A[i][j] + B[i][j]; // n^2 times
 }
-// 총 단계 수: n+1 + n(n+1) + n^2 = 2n^2 + 2n + 1
-// 시간 복잡도: O(n^2)
+// Total steps: n+1 + n(n+1) + n^2 = 2n^2 + 2n + 1
+// Time complexity: O(n^2)
 ```
 
 이 예제는 반복문 머리의 조건이 거짓이 되는 마지막 검사까지 센다. 바깥 `for`의 검사는 $n+1$회이고, 안쪽 `for`의 검사는 바깥 반복마다 $n+1$회씩 모두 $n(n+1)$회이다.
@@ -368,15 +368,15 @@ $$(n-1) + (n-1) + \frac{(n-1)n}{2} + \frac{(n-1)n}{2} + (n-1) = n^2 + 2n - 3 = (
 - **평균 경우(Average case)**: 기대 단계 수 (확률 분포 필요)
 
 ```cpp
-// 순차 검색 예제
+// Sequential search example
 int sequentialSearch(int a[], int n, int x) {
     for (int i = 0; i < n; i++)
         if (a[i] == x) return i;
     return -1;
 }
-// 최선 경우:  O(1)    (첫 번째 위치에서 발견)
-// 최악 경우:  O(n)    (찾지 못하거나 마지막 위치)
-// 평균 경우:  O(n/2) = O(n)
+// Best case:   O(1)    (found at first position)
+// Worst case:  O(n)    (not found or at last position)
+// Average case: O(n/2) = O(n)
 ```
 
 ---
@@ -477,7 +477,7 @@ $n$이 32일 때 $n^3$은 32768에 그치지만 $2^n$은 40억이 넘는다. 지
 #include <chrono>
 
 auto start = std::chrono::high_resolution_clock::now();
-// ... 측정할 코드 ...
+// ... code to measure ...
 auto end = std::chrono::high_resolution_clock::now();
 
 auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
@@ -517,7 +517,7 @@ std::cout << "Time: " << duration.count() << " microseconds" << std::endl;
 #include <ctime>
 
 clock_t start = clock();
-// ... 측정할 코드 ...
+// ... code to measure ...
 clock_t end = clock();
 double cpu_time = (double)(end - start) / CLOCKS_PER_SEC;
 ```

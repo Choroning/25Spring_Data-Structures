@@ -236,8 +236,8 @@ graph TD
 ```cpp
 int currentNode = ++heapSize;
 while (currentNode != 1 && heap[currentNode / 2] < theElement) {
-    heap[currentNode] = heap[currentNode / 2]; // 부모를 아래로 이동
-    currentNode /= 2;                          // 부모로 이동
+    heap[currentNode] = heap[currentNode / 2]; // move parent down
+    currentNode /= 2;                          // move to parent
 }
 heap[currentNode] = theElement;
 ```
@@ -280,10 +280,10 @@ T lastElement = heap[heapSize--];
 int currentNode = 1, child = 2;
 while (child <= heapSize) {
     if (child < heapSize && heap[child] < heap[child + 1])
-        child++;                              // 더 큰 자식 사용
+        child++;                              // use larger child
     if (lastElement >= heap[child])
-        break;                                // 위치 발견
-    heap[currentNode] = heap[child];          // 자식을 위로 이동
+        break;                                // found the spot
+    heap[currentNode] = heap[child];          // move child up
     currentNode = child;
     child *= 2;
 }
@@ -306,7 +306,7 @@ heap[currentNode] = lastElement;
 
 ```cpp
 for (int root = heapSize / 2; root >= 1; root--) {
-    // root에서 trickle down
+    // Trickle down from 'root'
     T rootElement = heap[root];
     int child = 2 * root;
     while (child <= heapSize) {
@@ -525,20 +525,20 @@ graph TD
 ```cpp
 struct HbltNode {
     int element;
-    int s;                      // s-값
+    int s;                      // s-value
     HbltNode* left;
     HbltNode* right;
     HbltNode(int e) : element(e), s(1), left(nullptr), right(nullptr) {}
 };
 
-// 최대 HBLT x와 y를 합병하고 합병된 트리의 루트를 돌려준다
+// Melds max HBLTs x and y and returns the root of the merged tree
 HbltNode* meld(HbltNode* x, HbltNode* y) {
     if (y == nullptr) return x;
     if (x == nullptr) return y;
-    if (x->element < y->element) swap(x, y);   // 루트가 더 큰 쪽을 x로
-    x->right = meld(x->right, y);              // x의 오른쪽 서브트리와 y를 합병
+    if (x->element < y->element) swap(x, y);   // let x have the larger root
+    x->right = meld(x->right, y);              // merge x's right subtree with y
     int sLeft = (x->left == nullptr) ? 0 : x->left->s;
-    if (sLeft < x->right->s) swap(x->left, x->right);  // 좌편향 성질 복구
+    if (sLeft < x->right->s) swap(x->left, x->right);  // restore leftist property
     x->s = (x->right == nullptr) ? 1 : x->right->s + 1;
     return x;
 }

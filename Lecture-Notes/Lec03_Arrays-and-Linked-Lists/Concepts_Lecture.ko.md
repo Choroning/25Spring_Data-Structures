@@ -145,9 +145,9 @@ $$\text{location}(i) = i - 1 \quad \text{(0-indexed)}$$
 위치 $k$에 삽입하려면 원소 $k, k+1, \ldots, n-1$을 오른쪽으로 한 칸씩 이동해야 한다:
 
 ```cpp
-// 인덱스 k에 원소를 삽입
+// Insert element at index k
 for (int i = size - 1; i >= k; i--)
-    arr[i + 1] = arr[i];  // 오른쪽으로 이동
+    arr[i + 1] = arr[i];  // Shift right
 arr[k] = element;
 size++;
 ```
@@ -181,7 +181,7 @@ int i;                  // O(1)
 create B[n];            // O(n)
 for i = 1 to n
     B[i] = A[i];
-// 합계: O(n + 1) = O(n)
+// Total: O(n + 1) = O(n)
 ```
 
 정수 변수 `i`가 $O(1)$, 배열 `B`가 $O(n)$의 공간을 쓰므로 전체 공간은 $O(n + 1) = O(n)$이다. 반복문 자체는 추가 공간을 쓰지 않는다.
@@ -192,7 +192,7 @@ create B[n, n];         // O(n^2)
 for i = 1 to n
     for j = 1 to n
         B[i, j] = A[i];
-// 합계: O(n^2 + 2) = O(n^2)
+// Total: O(n^2 + 2) = O(n^2)
 ```
 
 이차원 배열 `B[n, n]`은 $n^2$개의 원소를 담으므로 전체 공간은 $O(n^2 + 2) = O(n^2)$이다. 원소가 4바이트 정수이면 $4n^2$바이트이다.
@@ -305,8 +305,8 @@ prev->next = newNode;
 template <class T>
 class ChainNode {
 public:
-    T data;               // 데이터 필드
-    ChainNode<T>* link;   // 링크 필드
+    T data;               // data field
+    ChainNode<T>* link;   // link field
 };
 
 template <class T>
@@ -321,8 +321,8 @@ public:
     bool Delete(int k, T& x);
 private:
     void checkIndex(int Index) const;
-    ChainNode<T>* first;  // 첫 노드를 가리키는 포인터
-    int listSize;         // 원소 수
+    ChainNode<T>* first;  // pointer to the first node
+    int listSize;         // number of elements
 };
 ```
 
@@ -332,11 +332,11 @@ private:
 template <class T>
 Chain<T>::~Chain()
 {
-    ChainNode<T> *next;    // 다음 노드를 가리키는 포인터를 보관한다
+    ChainNode<T> *next;    // holds a pointer to the next node
     while (first->link) {
-        next = first->link;  // next는 first->link가 가리키는 노드의 주소를 임시로 저장한다
-        delete first;        // 첫 노드를 삭제한다
-        first = next;        // 다음 노드가 새 첫 노드가 된다
+        next = first->link;  // next temporarily stores the address of the node that first->link points to
+        delete first;        // the first node is deleted
+        first = next;        // then the next node becomes the new first node
     }
 }
 ```
@@ -344,7 +344,7 @@ Chain<T>::~Chain()
 > **참고:** **반복 조건의 오류.** 위 코드의 조건 `first->link`는 첫 노드에 다음 노드가 있는 동안만 반복하므로 마지막 노드를 삭제하지 못하고, 체인이 비어 있으면(`first`가 `NULL`) 널 포인터를 역참조한다. 노드 3개인 체인에서 실행하면 2개만 삭제된다. 조건을 `first != NULL`로 고친 구현은 다음과 같다.
 
 ```cpp
-// 고친 구현: 마지막 노드까지 삭제하고, 빈 체인에서도 안전하다
+// Corrected implementation: deletes up to the last node and is safe for an empty chain
 template <class T>
 Chain<T>::~Chain()
 {
@@ -378,10 +378,10 @@ int Chain<T>::Length() const
 ```cpp
 template <class T>
 void Chain<T>::checkIndex(int Index) const
-{ // Index가 0과 listSize-1 사이인지 확인한다
+{ // Verify that Index is between 0 and listSize-1.
     if (Index < 0 || Index >= listSize)
     {
-        cout << "This index does not exist";   // 출력
+        cout << "This index does not exist";   // Print
     }
 }
 ```
@@ -391,23 +391,23 @@ void Chain<T>::checkIndex(int Index) const
 ```cpp
 template <class T>
 bool Chain<T>::Find(int k, T& x) const
-{ // 인덱스 k의 원소가 있으면 x에 담는다
-  // 그런 원소가 없으면 잘못된 인덱스 예외를 던진다
+{ // Set x to the element at index k in the list if it exists
+  // Throw illegal index exception if no such element exists
     checkIndex(k);
 
-    // 원하는 노드로 이동한다
+    // move to desired node
     ChainNode<T>* current = first;
     for (int i = 0; i < k; i++)
-        current = current->link;   // 다음 노드로 이동한다
-    x = current->data;             // 인덱스 k인 노드의 데이터를 x에 저장한다
-    return true;                   // 원소가 있으면 true, 없으면 false를 반환해야 한다
+        current = current->link;   // move to the next node
+    x = current->data;             // save the data of the node at index k in x
+    return true;                   // should return true if the element exists, false otherwise
 }
 ```
 
 > **참고:** **범위 검사 뒤에도 계속되는 `Find`.** `checkIndex`는 주석과 달리 예외를 던지지 않고 메시지만 출력할 뿐 `Find`를 멈추지 않으므로, 범위를 벗어난 `k`에서도 `Find`는 반복문을 계속 실행하여 `NULL`인 `current`를 역참조한다. 주석에 적힌 대로 원소가 없으면 `false`를 반환하도록 `checkIndex`가 검사 결과를 돌려주게 고친 구현은 다음과 같다.
 
 ```cpp
-// 고친 구현: 범위를 벗어나면 false를 반환한다
+// Corrected implementation: returns false when out of range
 template <class T>
 bool Chain<T>::checkIndex(int Index) const
 {
@@ -437,16 +437,16 @@ bool Chain<T>::Find(int k, T& x) const
 ```cpp
 template <class T>
 int Chain<T>::Search(const T& x) const
-{ // x를 찾으면 그 위치를, 찾지 못하면 -1을 반환한다
-  // 체인에서 x를 찾는다
+{ // Locate x and return its position if found else return -1
+  // search the chain for x
     ChainNode<T>* current = first;
-    int index = 0; // current의 인덱스
+    int index = 0; // index of current
     while (current != NULL && current->data != x)
-    { // 다음 노드로 이동한다
+    { // move to the next node
         current = current->link;
         index++;
     }
-    // 일치하는 원소를 찾았는지 확인한다
+    // make sure we found matching element
     if (current == NULL)
         return -1;
     else
@@ -486,22 +486,22 @@ graph TB
 ```cpp
 template <class T>
 bool Chain<T>::Delete(int k, T& x)
-{ // 인덱스 k의 원소를 x에 담고 삭제한다
+{ // store the element at index k in x and delete it
     if (!checkIndex(k)) return false;
     ChainNode<T>* del;
-    if (k == 0) {                    // 첫 노드를 삭제한다
+    if (k == 0) {                    // delete the first node
         del = first;
         first = first->link;
     }
     else {
-        ChainNode<T>* p = first;     // 삭제할 노드의 앞 노드를 찾는다
+        ChainNode<T>* p = first;     // locate the node before the one to delete
         for (int i = 1; i < k; i++)
             p = p->link;
         del = p->link;
-        p->link = del->link;         // 앞 노드를 삭제할 노드의 다음 노드에 연결한다
+        p->link = del->link;         // link the preceding node to the node after the deleted one
     }
     x = del->data;
-    delete del;                      // 노드를 해제하여 다시 쓸 수 있게 한다
+    delete del;                      // free the node so that it becomes available for reuse
     listSize--;
     return true;
 }
@@ -534,23 +534,23 @@ graph TB
 ```cpp
 template <class T>
 void Chain<T>::Insert(int k, const T& x)
-{ // x를 인덱스 k에 삽입한다 (k개의 원소 뒤에 놓는다)
+{ // insert x at index k (place it after k elements)
     if (k < 0 || k > listSize) {
         cout << "Bad insert index" << endl;
         return;
     }
     ChainNode<T>* newNode = new ChainNode<T>;
     newNode->data = x;
-    if (k == 0) {                    // 맨 앞에 삽입한다
+    if (k == 0) {                    // insert at the front
         newNode->link = first;
         first = newNode;
     }
     else {
-        ChainNode<T>* p = first;     // k번째 노드(인덱스 k-1)를 찾는다
+        ChainNode<T>* p = first;     // locate the kth node (index k-1)
         for (int i = 1; i < k; i++)
             p = p->link;
-        newNode->link = p->link;     // 새 노드의 링크가 k번째 노드의 링크를 가리킨다
-        p->link = newNode;           // k번째 노드의 링크가 새 노드를 가리킨다
+        newNode->link = p->link;     // new node's link points to kth node's link
+        p->link = newNode;           // kth node's link now points to the new node
     }
     listSize++;
 }
@@ -562,18 +562,18 @@ void Chain<T>::Insert(int k, const T& x)
 int main() {
     Chain<int> chain;
 
-    chain.Insert(0, 10); // 인덱스 0에 원소 삽입
-    chain.Insert(1, 20); // 인덱스 1에 원소 삽입
-    chain.Insert(2, 30); // 인덱스 2에 원소 삽입
-    chain.Insert(3, 40); // 인덱스 3에 원소 삽입
-    chain.Insert(4, 50); // 인덱스 4에 원소 삽입
+    chain.Insert(0, 10); // insert element at index 0
+    chain.Insert(1, 20); // insert element at index 1
+    chain.Insert(2, 30); // insert element at index 2
+    chain.Insert(3, 40); // insert element at index 3
+    chain.Insert(4, 50); // insert element at index 4
 
-    cout << "Chain length: " << chain.Length() << endl; // 출력
+    cout << "Chain length: " << chain.Length() << endl; // print
 
     int x;
     int index = 8;
     if (chain.Find(index, x)) {
-        cout << "Index#" << index << " Element found: " << x << endl; // 출력
+        cout << "Index#" << index << " Element found: " << x << endl; // print
     }
 }
 ```
@@ -617,11 +617,11 @@ graph LR
 template <class T>
 Chain<T>::~Chain()
 {
-    ChainNode<T> *del = first->link;   // (1) 삭제할 노드를 고른다
+    ChainNode<T> *del = first->link;   // (1) select the target node to delete
     while (first->link) {
-        first->link = del->link;       // (2) 삭제하기 전에 새 첫 노드를 고른다
-        delete del;                    // (3) 삭제할 노드를 삭제한다
-        del = first->link;             // (1) 다음에 삭제할 노드를 고른다
+        first->link = del->link;       // (2) select a new first node before deleting the target
+        delete del;                    // (3) delete the target node
+        del = first->link;             // (1) select the next target node to delete
     }
 }
 ```
@@ -756,11 +756,11 @@ graph TB
 template <class T>
 CircularList<T>::~CircularList()
 {
-    ChainNode<T> *del = first->link;   // (1) 삭제할 노드를 고른다
-    while (del != first) {             // 삭제할 노드가 헤드 노드가 되면 끝낸다
-        first->link = del->link;       // (2) 삭제하기 전에 새 첫 노드를 고른다
-        delete del;                    // (3) 삭제할 노드를 삭제한다
-        del = first->link;             // (1) 다음에 삭제할 노드를 고른다
+    ChainNode<T> *del = first->link;   // (1) select a target node to delete
+    while (del != first) {             // exit when the target node becomes the head node
+        first->link = del->link;       // (2) select a new first node before deleting the target
+        delete del;                    // (3) delete the target node
+        del = first->link;             // (1) select a next target node to delete
     }
 }
 ```
@@ -799,14 +799,14 @@ struct listNode {
 };
 
 void insertFront(listPointer *last, listPointer node)
-{ // 원형 리스트의 맨 앞에 node를 삽입한다 (*last는 마지막 노드)
-    if (!(*last)) {                 // 빈 리스트
+{ // insert node at the front of a circular list (*last is the last node)
+    if (!(*last)) {                 // empty list
         *last = node;
         node->link = node;
     }
     else {
-        node->link = (*last)->link;   // (1) 새 노드가 현재 첫 노드를 가리킨다
-        (*last)->link = node;         // (2) 마지막 노드가 새 노드를 가리킨다
+        node->link = (*last)->link;   // (1) the new node points to the current first node
+        (*last)->link = node;         // (2) the last node points to the new node
     }
 }
 ```
@@ -822,7 +822,7 @@ template<class T>
 int Chain<T>::Search(const T& x) const
 {
     ChainNode<T> *current = first;
-    int index = 1; // current의 위치
+    int index = 1; // index of current
     while (current && current->data != x) {
         current = current->link;
         index++;
@@ -837,13 +837,13 @@ template<class T>
 int CircularList<T>::Search(const T& x) const
 {
     ChainNode<T> *current = first->link;
-    int index = 1; // current의 위치
-    first->data = x; // x를 헤드 노드에 넣는다
+    int index = 1; // index of current
+    first->data = x; // put x in head node
     while (current->data != x) {
         current = current->link;
         index++;
     }
-    // 헤드 노드에서 멈췄는가?
+    // are we at head?
     return ((current == first) ? 0 : index);
 }
 ```

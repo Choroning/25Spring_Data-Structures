@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 이진 탐색 트리(BST) 연산(삽입, 삭제, 검색)을 구현할 수 있다
@@ -218,7 +218,7 @@ Node* insert(Node* node, int key) {
         node->left = insert(node->left, key);
     else if (key > node->key)
         node->right = insert(node->right, key);
-    // key == node->key이면 아무것도 하지 않음 (중복 불허)
+    // If key == node->key, do nothing (no duplicates)
     return node;
 }
 ```
@@ -280,22 +280,22 @@ graph TD
 아래는 경우 3에서 왼쪽 서브트리의 가장 큰 키를 쓰는 삭제 함수이다.
 
 ```cpp
-// key를 가진 노드를 삭제하고 서브트리의 새 루트를 돌려준다
+// Deletes the node with key and returns the new root of the subtree
 Node* erase(Node* node, int key) {
-    if (node == nullptr) return nullptr;            // 키가 없음
+    if (node == nullptr) return nullptr;            // key not found
     if (key < node->key) {
         node->left = erase(node->left, key);
     } else if (key > node->key) {
         node->right = erase(node->right, key);
     } else if (node->left != nullptr && node->right != nullptr) {
-        Node* pred = node->left;                    // 경우 3: 왼쪽 서브트리의 최대
+        Node* pred = node->left;                    // Case 3: max of left subtree
         while (pred->right != nullptr) pred = pred->right;
-        node->key = pred->key;                      // 키를 옮겨 놓고
-        node->left = erase(node->left, pred->key);  // 원래 노드를 삭제
+        node->key = pred->key;                      // copy the key
+        node->left = erase(node->left, pred->key);  // delete the original node
     } else {
         Node* child = (node->left != nullptr) ? node->left : node->right;
-        delete node;                                // 경우 1, 2
-        return child;                               // 리프이면 nullptr
+        delete node;                                // Cases 1 and 2
+        return child;                               // nullptr for a leaf
     }
     return node;
 }
@@ -383,18 +383,18 @@ graph TD
 - `index`가 `leftSize`보다 크면 왼쪽 서브트리의 원소 `leftSize`개와 $x$ 자신을 건너뛰어야 하므로, `index`에서 `leftSize + 1`을 빼고 오른쪽으로 내려간다.
 
 ```cpp
-// 오름차순으로 0부터 센 index번째 원소를 가진 노드를 찾는다
+// Finds the node holding the element with the given 0-based index in ascending order
 INode* get(INode* node, int index) {
     while (node != nullptr) {
-        if (index == node->leftSize) return node;   // 현재 노드
+        if (index == node->leftSize) return node;   // current node
         if (index < node->leftSize) {
-            node = node->left;                      // 왼쪽 서브트리에 있음
+            node = node->left;                      // in the left subtree
         } else {
-            index -= node->leftSize + 1;            // 왼쪽 서브트리와 현재 노드를 건너뜀
+            index -= node->leftSize + 1;            // skip left subtree and current node
             node = node->right;
         }
     }
-    return nullptr;                                 // index가 범위를 벗어남
+    return nullptr;                                 // index out of range
 }
 ```
 

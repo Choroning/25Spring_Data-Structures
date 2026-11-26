@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 헤드 노드가 있는 원형 연결 리스트의 구조와 빈 리스트의 모양을 설명할 수 있다
@@ -44,11 +44,11 @@
 ```text
 Coursework/HW01_Circular-Linked-List-with-Head-Node/
 ├── Original/
-│   ├── Assignment.md                   # 과제 안내문 (영어)
-│   └── Assignment.ko.md                # 과제 안내문 (한국어)
+│   ├── Assignment.md                   # handout (English)
+│   └── Assignment.ko.md                # handout (Korean)
 └── Solution/
-    ├── InsertFront-and-InsertRear.cpp  # InsertFront와 InsertRear의 풀이
-    └── Test-Driver.cpp                 # 두 함수를 실행하기 위한 테스트용 드라이버
+    ├── InsertFront-and-InsertRear.cpp  # solution of InsertFront and InsertRear
+    └── Test-Driver.cpp                 # test driver that runs the two functions
 ```
 
 *그림 1. HW1 과제의 디렉토리 구성*
@@ -116,8 +116,8 @@ graph TB
 맨 앞에 삽입한다는 것은 헤드 노드와 첫 데이터 노드 사이에 새 노드를 끼워 넣는다는 뜻이다. 풀이는 두 문장으로 이를 처리한다.
 
 ```cpp
-newNode->link = head->link;   // (1-1) 새 노드가 원래의 첫 노드를 가리킨다
-head->link = newNode;         // (1-2) 헤드 노드가 새 노드를 가리킨다
+newNode->link = head->link;   // (1-1) the new node points to the original first node
+head->link = newNode;         // (1-2) the head node points to the new node
 ```
 
 두 문장의 순서가 중요하다. (1-2)를 먼저 실행하면 원래의 첫 노드 주소가 담긴 `head->link`를 덮어쓰므로, 그 뒤의 (1-1)은 새 노드가 자기 자신을 가리키게 만들고 원래의 데이터 노드들에는 더 이상 도달할 수 없다. 빈 리스트에서는 `head->link`가 `head`이므로 (1-1)이 새 노드의 링크를 헤드 노드로 정하고, (1-2) 뒤에는 헤드 노드와 새 노드가 하나의 원을 이룬다. 따라서 빈 리스트를 따로 검사하지 않아도 되고, 마지막 노드의 링크도 바꿀 필요가 없다. 마지막 노드는 첫 데이터 노드가 아니라 헤드 노드를 가리키기 때문이다. 시간 복잡도는 $O(1)$이다.
@@ -154,12 +154,12 @@ graph TB
 맨 뒤에 삽입하려면 마지막 데이터 노드를 찾아야 한다. 링크가 한 방향뿐이므로 첫 노드에서 출발하여 링크가 헤드 노드를 가리키는 노드에 이를 때까지 따라간다.
 
 ```cpp
-ChainNode<T>* cur = head->link;   // (2-1) 첫 노드에서 출발한다
-while (cur->link != head) {       // (2-2) 링크가 헤드 노드인 노드가 마지막 노드이다
+ChainNode<T>* cur = head->link;   // (2-1) start at the first node
+while (cur->link != head) {       // (2-2) the node whose link is the head node is the last node
     cur = cur->link;
 }
-cur->link = newNode;              // (2-3) 마지막 노드 뒤에 새 노드를 잇는다
-newNode->link = head;             // (2-4) 새 마지막 노드가 헤드 노드를 가리킨다
+cur->link = newNode;              // (2-3) link the new node after the last node
+newNode->link = head;             // (2-4) the new last node points to the head node
 ```
 
 데이터 노드가 $n$개 $(n \ge 1)$이면 반복은 $n - 1$번 실행되어 `cur`가 마지막 노드에서 멈춘다. 빈 리스트에서는 `cur`가 처음부터 `head`이고 `head->link`도 `head`이므로 반복이 한 번도 실행되지 않으며, 새 노드는 헤드 노드 뒤에 삽입된다. 이 경우 맨 뒤 삽입이 맨 앞 삽입과 같은 결과가 되며, 역시 빈 리스트를 따로 검사할 필요가 없다. (2-3)과 (2-4)는 순서를 바꿔도 된다. 새 노드의 링크에 넣을 값 `head`가 `cur->link`와 무관하게 정해져 있기 때문이다. 마지막 노드를 찾는 반복 때문에 시간 복잡도는 $O(n)$이다.

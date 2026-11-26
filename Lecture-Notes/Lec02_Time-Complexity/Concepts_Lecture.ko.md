@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 시간 복잡도 클래스별로 알고리즘을 분류할 수 있다
@@ -339,20 +339,20 @@ $$O(1) < O(\log n) < O(\sqrt{n}) < O(n) < O(n \log n) < O(n^2) < O(n^3) < O(2^n)
 ### 8.3 코드에서 복잡도 식별
 
 ```cpp
-// O(1) - 반복문 없음, 직접 계산
+// O(1) - No loops, direct computation
 int getFirst(int arr[]) { return arr[0]; }
 
-// O(log n) - 매 반복마다 문제를 절반으로 축소
+// O(log n) - Halving the problem each iteration
 while (n > 1) { n /= 2; count++; }
 
-// O(n) - n에 비례하는 단일 반복문
+// O(n) - Single loop proportional to n
 for (int i = 0; i < n; i++) { /* ... */ }
 
-// O(n log n) - 로그적 내부 작업을 가진 반복문
+// O(n log n) - Loop with logarithmic inner work
 for (int i = 0; i < n; i++)
     for (int j = 1; j < n; j *= 2) { /* ... */ }
 
-// O(n^2) - n에 비례하는 중첩 반복문
+// O(n^2) - Nested loops both proportional to n
 for (int i = 0; i < n; i++)
     for (int j = 0; j < n; j++) { /* ... */ }
 ```
@@ -368,12 +368,12 @@ for (int i = 0; i < n; i++)
 다음 함수는 $N$개의 정수를 담은 배열 `A`의 모든 수의 합을 구한다.
 
 ```cpp
-// 입력: int A[N], N개의 정수 배열
-// 출력: 배열 A의 모든 수의 합
+// Input: int A[N], array of N integers
+// Output: Sum of all numbers in array A
 int Sum(int A[], int N) {
     int s = 0;                      // (1)
     for (int i = 0; i < N; i++)     // (2) i = 0, (3) i < N, (4) i++
-        s = s + A[i];               // (5) 대입, (6) 덧셈, (7) A[i] 접근
+        s = s + A[i];               // (5) assignment, (6) addition, (7) access A[i]
     return s;                       // (8)
 }
 ```
