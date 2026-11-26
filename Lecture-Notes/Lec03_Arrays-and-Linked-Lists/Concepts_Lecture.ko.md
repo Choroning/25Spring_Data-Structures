@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 배열 기반 및 연결 리스트 자료 구조를 구현할 수 있다
@@ -706,7 +706,7 @@ graph LR
 
 - 라운드 로빈 스케줄링
 - 원형 버퍼
-- 요세푸스 문제(Josephus problem)
+- Josephus 문제(Josephus problem)
 
 ### 6.3 원형 리스트와 헤드 노드
 
