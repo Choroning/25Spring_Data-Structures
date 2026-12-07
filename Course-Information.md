@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-24
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -121,12 +121,6 @@
 | W14 | 6/2, 6/4 | Binary search trees | L9 Priority Queues, Heaps, Leftist Trees |
 | W15 | 6/9, 6/11 | Binary search trees | L10 Binary Search Trees<br>End of term |
 | W16 | 6/16, 6/18 | Final Exam | - |
-
-- The planned topics follow the weekly schedule of the syllabus, which planned PPT slides as the material for every week except the exam weeks.
-- L2 Time Complexity Theory for Performance Measurement was covered over weeks 2 and 3.
-- There was no class in week 8, the classes in weeks 10 and 11 were replaced by homework, and the term ended in week 15. The assessment items include no exams.
-- The actual progress followed the plan through week 7, and from L7 on it ran three weeks behind the plan, starting in week 12. No lecture deck covers Tournament trees and bin packing, which was planned for week 13.
-- The deck numbers L1-L10 and the numbers in the LMS quiz titles "Quiz for Chapter N" correspond to `Lec01`-`Lec10` in this repository. The units are listed in the [`Lecture-Notes` index](Lecture-Notes/README.md).
 
 ---
 

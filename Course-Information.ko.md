@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-11-24
+> **최종 수정일:** 2026-12-08
 
 ## 목차
 
@@ -121,12 +121,6 @@
 | 14주차 | 6/2, 6/4 | Binary search trees | L9 Priority Queues, Heaps, Leftist Trees |
 | 15주차 | 6/9, 6/11 | Binary search trees | L10 Binary Search Trees<br>종강 |
 | 16주차 | 6/16, 6/18 | 기말고사 | - |
-
-- 계획된 주제는 강의계획서의 주별 일정을 따르며, 강의계획서는 시험 주차를 뺀 모든 주차의 자료를 PPT 슬라이드로 계획했습니다.
-- L2 Time Complexity Theory for Performance Measurement는 2주차와 3주차에 걸쳐 다뤘습니다.
-- 8주차는 휴강했고, 10주차와 11주차는 과제로 수업을 대체하여 휴강했으며, 15주차에 종강했습니다. 평가 항목에는 시험이 없습니다.
-- 실제 진도는 7주차까지 계획을 따랐고, L7부터는 계획보다 3주 늦은 12주차부터 진행했습니다. 13주차에 계획된 Tournament trees and bin packing을 다룬 강의자료는 없습니다.
-- 강의자료의 번호 L1\~L10과 LMS 퀴즈 제목 "Quiz for Chapter N"의 번호는 이 레포지토리의 `Lec01`\~`Lec10`에 대응합니다. 단원 목록은 [`Lecture-Notes` 색인](Lecture-Notes/README.ko.md)에 있습니다.
 
 ---
 
