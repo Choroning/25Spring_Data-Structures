@@ -19,10 +19,10 @@
 
 ## 1. Instructor, Teaching Assistant, and Research Lab
 
-- **Instructor:** Prof. Minho Jo, Department of Computer Science and Software Engineering
-- **Research Lab:** IoT & AI Lab
+- **Instructor:** Prof. Minho Jo (조민호)
+- **Research Lab:** [IoT & AI Lab](http://iot.korea.ac.kr)
+- **Teaching Assistant:** Kyungmin Lim (임경민)
 - **Office Hours:** Monday 16:00 ~ 18:00, Wednesday 15:00 ~ 16:00, Thursday 14:00 ~ 15:00
-- **Teaching Assistant:** Kyungmin Lim (임경민), who prepared the explanation material for Programming Homework #2.
 
 ---
 
@@ -30,27 +30,16 @@
 
 ## 2. Schedule and Class Format
 
-- **Credits (Hours):** 3 (3)
+- **Course Description:** The course focuses on data structures and the algorithms for manipulating them, covering data structures for storing information in tables, lists, trees, queues, and stacks. It also introduces some basic graph and discrete transform algorithms and basic principles of software engineering, such as good programming practice for "long-life" software.
+- **Course Type:** Major Required
+- **Department:** Department of Computer Science and Software Engineering
 - **Intended For:** Second-, third-, and fourth-year students
-- **Language of Instruction:** English. The course name in the syllabus is "Data Structures (SEMO Class, 영강. Taught in English)".
+- **Prerequisites:** Programming language skills such as Python, Java, or C/C++ are required.
+- **Credits:** 3 (3 hours per week)
 - **Class Times:** Monday 10:00 ~ 10:50 and 11:00 ~ 11:50, Wednesday 10:00 ~ 10:50
 - **Classroom:** Room 7-310 (Mon)
-- **Class Format:** Lectures, practice, and Q&A, with lectures and homework as the key teaching methods of the course.
-  - In the classes on concepts and theories, students study the theoretical content of data structures and algorithms.
-  - In the homework assignments, students solve practical problems and program their own solutions in their own programming language, such as C/C++, Java, or Python.
-- **Attendance:** Attendance is checked in every class hour.
-- **Exam Supervision:** Exams are not held unsupervised.
-- **Class Description:** The course focuses on data structures and the algorithms for manipulating them. It covers data structures for storing information in tables, lists, trees, queues, and stacks, and data structures are crucial for software programming. Some basic graph and discrete transform algorithms are also taught, and basic principles of software engineering, such as good programming practice for "long-life" software, are introduced.
-- **Study Objectives:**
-  1. Understanding the time and space complexity of data structures and algorithms.
-  2. Understanding the concepts of data structures and algorithms.
-  3. Being exposed to current cutting-edge data structures.
-  4. Learning important and popular data structures and algorithms.
-  5. Learning how to design data structures for problem solving.
-- **Course and Departmental Objectives:** The core competence of the course is understanding how to design data structures and how to apply the algorithms that manipulate them. One of the departmental objectives is to make students ready to develop software on their own and with their own creativity, and the key objective of the course is to teach and train students who are confident in designing data structures that store and retrieve data efficiently in space and time for their software.
-- **Core Competencies:** The syllabus marks Frontier Spirit and Pragmatic Practice as very highly correlated and Creative Convergence and Global Leadership as highly correlated.
-- **Major Competencies:** Of the department's major competencies (Ethics & Leadership, Think & Technology, Network & Application), the course corresponds to Think & Technology and Network & Application.
-- **Prerequisites:** Programming language skills such as Python, Java, or C/C++ are required.
+- **Class Format:** Taught in English (SEMO Class) through lectures, practice, and Q&A. In the classes on concepts and theories, students study the theory of data structures and algorithms, and in the homework assignments, students solve practical problems and program their own solutions in their own programming language, such as C/C++, Java, or Python.
+- **Course Website:** All homework and other information is announced on the Blackboard bulletin board (BBS) of the university portal system.
 
 ---
 
@@ -66,19 +55,11 @@
 | Attendance | 5% |
 | Programming Homework | 20% |
 
-- Grading is absolute, and feedback on the evaluation is provided.
-- The syllabus states that homework is given after each chapter is finished. Homework is important for understanding the course content completely.
-- A quiz was given on the LMS for each chapter, titled from "Quiz for Chapter 1" to "Quiz for Chapter 10".
-- **Programming Homework #1:** Program operations of a Circular Linked List with Head Node. The solution and explanation are in [`HW01_Circular-Linked-List-with-Head-Node`](Coursework/HW01_Circular-Linked-List-with-Head-Node/).
-  - `InsertFront` operation (20 points): make the link of the new node point to the original first node (10 points) and make the new node the new first node (10 points).
-  - `InsertRear` operation (50 points): store the first node in the `cur` pointer (10 points), find the last node with a while loop and store it in `cur` (20 points), insert the new node after the last node (10 points), and make the last node always point to the head node (10 points).
-  - Run the program with the completed code and capture screenshots of the results (20 points).
-  - Answer questions about the head node (10 points): (1) the advantages of using a head node for a circular linked list and (2) the difference between putting the head node at the front and putting it at the rear.
-- **Programming Homework #2:** Program the push and pop operations of a linked queue (Linked Queue Pop and Push Operation). The solution and explanation are in [`HW02_Linked-Queue-Push-and-Pop`](Coursework/HW02_Linked-Queue-Push-and-Pop/).
-  - `push` operation of the `Queue` class (30 points): implement push for type 1 (20 points) and type 2 (10 points).
-  - `pop` operation (50 points): implement pop for type 1 (20 points) and type 2 (30 points).
-  - Run the program with the completed code and capture screenshots of the results (20 points).
-  - The teaching assistant distributed material that illustrates the two representations of a linked queue (type 1 and type 2) and their push and pop procedures (Linked Queue: pushing and popping operation).
+- **Grading:** Grading is absolute, and feedback on the evaluation is provided.
+- **Assignments:** Two programming assignments were given: the operations of a circular linked list with a head node (Programming Homework #1) and the push and pop operations of a linked queue (Programming Homework #2). The solutions and explanations are in the [`Coursework` index](Coursework/README.md).
+- **Quizzes:** A quiz was given on the LMS for each chapter, from "Quiz for Chapter 1" to "Quiz for Chapter 10".
+- **Midterm Exam:** Not held.
+- **Final Exam:** Not held.
 
 ---
 
@@ -86,16 +67,7 @@
 
 ## 4. Course Policies
 
-- All homework and other information is announced on the Blackboard bulletin board (BBS) of the university portal system.
-- Participation is important, so students are advised not to be absent from class.
-- **Support for Students with Disabilities:** Students with disabilities who have any difficulty attending class may ask the instructor for assistance at any time.
-- **Learning Ethics:** Students have the following general obligations in all processes of completing the curriculum, including attending lectures, preparing and submitting assignments, and taking exams.
-  1. Participate actively in all learning with honesty and a passionate attitude based on the purpose and educational philosophy of the university.
-  2. Be aware of their position as students receiving higher education and devote themselves to creative learning based on moral sensitivity.
-  3. Faithfully carry out what they have promised faculty members or fellow students in connection with educational activities.
-  4. Respect the character of faculty members and other students and observe basic manners.
-- Credits found to have been obtained through dishonest behavior such as plagiarism, duplicate use of assignments from other classes, or exam misconduct, or through any other unfair method, are canceled even after they have been granted, and disciplinary action such as suspension, withdrawal, or expulsion may follow, taking the circumstances of the act into account.
-- The university operates a plagiarism detection system (Blackboard) to raise awareness of learning ethics and encourage creativity, and students must check in advance whether their work counts as plagiarism when submitting assignments.
+- **Attendance:** Attendance is checked in every class hour. Participation is important, so students are advised not to be absent from class.
 
 ---
 
@@ -130,8 +102,5 @@
 
 | Type | Contents |
 |:-----|:-----|
-| Lecture Slides | PPT slides (L1-L10) and handwritten notes provided by the instructor. L1-L5 also come with annotated copies, and L1-L3 with translated copies. |
-| Lecture Videos | Lecture videos for L1-L10. The videos for L1 and L9 are split into two parts. |
 | Reference | F. M. Carrano and T. M. Henry, *Data Structures and Abstractions with Java*, 4th ed. Boston, MA, USA: Pearson, 2015. |
-
-- According to the syllabus, no textbook is required and the instructor provides lecture notes in PPTs, with the book by Carrano and Henry above as the reference textbook.
+| Lecture Slides | PPT slides (L1-L10), handwritten notes, and lecture videos provided by the instructor |
