@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Explain the memory representation of 1D and 2D arrays and compute their space overhead
@@ -56,6 +56,7 @@
   - [8.2 Applications of Sparse Matrices](#82-applications-of-sparse-matrices)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
+- [References](#references)
 
 ---
 
@@ -577,6 +578,8 @@ The output is as follows, with the terms of the transpose in row-major order.
 
 The term array is scanned twice ($`O(t)`$) and the array of column size once ($`O(n)`$), so the total time is $O(t + n)$.
 
+> **Note:** **Compressed sparse row (CSR) format.** The SciPy documentation calls the triples array the coordinate (COO) or triplet format, uses it to build a matrix, and advises converting it to the **compressed sparse row (CSR)** format before arithmetic [1]. CSR keeps `col` and `value` in row-major order and replaces the `row` array of length $t$ with an array `indptr` of length $m + 1$, where `indptr[i]` is the cell at which row $i$ starts and `indptr[m]` is $t$ [2]. This is the `rowStart` of fast transpose, computed for rows instead of columns. With 0-based indices the matrix in Figure 7 has `indptr = [0, 2, 5, 7, 9]`, so its second row occupies cells `indptr[1] = 2` through `indptr[2] - 1 = 4` of Table 6. Each row is found without a search, which makes row-by-row work such as a matrix-vector product fast, but adding or removing a non-zero term is expensive [2].
+
 ---
 
 <br>
@@ -741,3 +744,12 @@ This criterion is an approximate value from the break-even point $3t = mn$, that
    Row $k$ of an upper triangular matrix has $n - k + 1$ elements, so rows 1 through $i-1$ hold $n + (n - 1) + \cdots + (n - i + 2) = \frac{(i-1)(2n-i+2)}{2}$ elements. The first stored element of row $i$ is in column $i$, so the offset within the row is $j - i$ and the cell is $\frac{(i-1)(2n-i+2)}{2} + (j - i)$. With $n = 4$, $i = 2$, $j = 4$ this is $\frac{1 \times 8}{2} + 2 = 6$. Storing Figure 5 (d) by row gives [2, 1, 3, 0, 1, 3, 8, 1, 6, 0], so `t[6] = 8`.
 
    </details>
+
+---
+
+<br>
+
+## References
+
+1. The SciPy community, "coo_array," SciPy v1.18.0 Manual. Accessed: Dec. 16, 2026. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.coo_array.html
+2. The SciPy community, "csr_array," SciPy v1.18.0 Manual. Accessed: Dec. 16, 2026. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csr_array.html

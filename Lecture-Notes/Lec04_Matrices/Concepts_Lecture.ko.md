@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. 1차원 배열과 2차원 배열의 메모리 표현을 설명하고 공간 오버헤드를 계산할 수 있다
@@ -56,6 +56,7 @@
   - [8.2 희소 행렬의 응용](#82-희소-행렬의-응용)
 - [요약](#요약)
 - [점검 문제](#점검-문제)
+- [참고 문헌](#참고-문헌)
 
 ---
 
@@ -577,6 +578,8 @@ int main() {
 
 항 배열을 두 번($`O(t)`$), 열 수 크기의 배열을 한 번($`O(n)`$) 훑으므로 전체 시간은 $O(t + n)$이다.
 
+> **참고:** **압축 희소 행(CSR) 형식.** SciPy 문서는 삼중쌍 배열을 좌표(coordinate, COO) 형식 또는 triplet 형식이라 부르며, 행렬을 만들 때 이 형식을 쓰고 산술 연산 전에는 **압축 희소 행(compressed sparse row, CSR)** 형식으로 바꾸라고 권한다 [1]. CSR은 `col`과 `value`를 행 우선 순서로 그대로 두고, 길이가 $t$인 `row` 배열을 길이가 $m + 1$인 배열 `indptr`로 바꾼다. `indptr[i]`는 행 $i$가 시작하는 칸이고 `indptr[m]`은 $t$이다 [2]. 이는 빠른 전치의 `rowStart`를 열이 아닌 행에 대해 구한 것이다. 첨자를 0부터 세면 그림 7의 행렬은 `indptr = [0, 2, 5, 7, 9]`이므로, 둘째 행은 표 6의 `indptr[1] = 2`번 칸부터 `indptr[2] - 1 = 4`번 칸까지를 차지한다. 행마다 탐색 없이 바로 찾을 수 있어 행렬과 벡터의 곱처럼 행 단위로 하는 연산이 빠르지만, 0이 아닌 항을 넣거나 지우는 비용은 크다 [2].
+
 ---
 
 <br>
@@ -741,3 +744,12 @@ $C(i, j)$를 구하려면 $A$의 행 $i$에 있는 항과 $B$의 열 $j$에 있�
    상삼각 행렬의 행 $k$에는 원소가 $n - k + 1$개 있으므로 행 1부터 행 $i-1$까지의 원소 수는 $n + (n - 1) + \cdots + (n - i + 2) = \frac{(i-1)(2n-i+2)}{2}$이다. 행 $i$의 첫 저장 원소는 열 $i$이므로 행 안의 오프셋은 $j - i$이고, 칸은 $\frac{(i-1)(2n-i+2)}{2} + (j - i)$이다. $n = 4$, $i = 2$, $j = 4$이면 $\frac{1 \times 8}{2} + 2 = 6$이다. 그림 5 (d)를 행 우선으로 저장하면 [2, 1, 3, 0, 1, 3, 8, 1, 6, 0]이므로 `t[6] = 8`이다.
 
    </details>
+
+---
+
+<br>
+
+## 참고 문헌
+
+1. The SciPy community, "coo_array," SciPy v1.18.0 Manual. Accessed: Dec. 16, 2026. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.coo_array.html
+2. The SciPy community, "csr_array," SciPy v1.18.0 Manual. Accessed: Dec. 16, 2026. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csr_array.html
