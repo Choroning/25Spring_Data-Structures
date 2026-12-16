@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Explain the link that each statement of `InsertFront` and `InsertRear` changes
@@ -24,8 +24,6 @@
 - [8. main](#8-main)
 - [9. Execution Trace](#9-execution-trace)
 - [10. Complexity](#10-complexity)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -242,60 +240,3 @@ With $n$ data nodes, the time complexity of each function is as follows.
 | Destructor | $O(n)$ | It frees each data node once |
 
 *Table 3. Time complexity of each function*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| File layout | `InsertFront-and-InsertRear.cpp` holds the two solution functions, and `Test-Driver.cpp` is the test driver that runs them. |
-| `InsertFront` | It first moves the address of the original first node into the new node and then changes the link of the head node to the new node. |
-| `InsertRear` | It starts `cur` at the first node, moves it to the node whose link is the head node, links the new node after it, and closes the circle. |
-| `#include` inside the class | It pastes the bodies of the solution functions into the class definition so that they compile as member functions. |
-| Constructor and destructor | The constructor creates a head node that points to itself, and the destructor deletes the nodes in turn from the first one and then frees the head node. |
-| `Search` | It is a sentinel search that stores the target in the head node, counts positions from 1, and returns 0 when the value is not found. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Default argument of the constructor:** Without the default value `T()` for `data` in the constructor of `ChainNode<T>`, which line of the driver fails to compile?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is line 50 of the constructor, `head = new ChainNode<T>();`. The head node must be created without data, and without the default value no constructor can be called with no arguments. The lines of the solution functions that pass an argument, such as `new ChainNode<T>(item)`, still compile.
-
-   </details>
-
-2. **Order in the destructor:** What goes wrong if `delete del;` runs before `head->link = del->link;` in the destructor's loop?
-
-   <details>
-   <summary>Answer</summary>
-
-   The `link` of a node that has already been freed is read (use after free). Since this is undefined behavior, the address of the next node may be corrupted, so some nodes may not be freed or the program may terminate abnormally. The next node must be moved into `head->link` first.
-
-   </details>
-
-3. **Arrows in Print:** How does the output change if `Print` prints `->` every time, without the check `if (cur->link != head)`?
-
-   <details>
-   <summary>Answer</summary>
-
-   An arrow also follows the last element, as in `3->2->1->`. The check uses the property of the circular structure that the node after the last node is the head node to omit the arrow only after the last element.
-
-   </details>
-
-4. **Search without a sentinel:** If line 86 is deleted, how does `Search` behave for a value in the list and for a value not in the list?
-
-   <details>
-   <summary>Answer</summary>
-
-   For a value in the list the loop stops at that node, so the result is the same. For a value not in the list, if it also differs from the `data` of the head node (the `T()` set by the constructor, that is, 0), the loop passes the head node and keeps going around forever. If the target is 0, the loop stops at the head node and returns 0, which is correct only by chance. Without a sentinel, the check `cur != head` must be added to the loop condition.
-
-   </details>

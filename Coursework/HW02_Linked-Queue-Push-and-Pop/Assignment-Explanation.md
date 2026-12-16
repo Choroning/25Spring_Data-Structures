@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Describe the direction of the links and the positions of `front` and `rear` in the two representations of a linked queue (type 1 and type 2)
@@ -28,8 +28,6 @@
   - [4.1 Screenshot](#41-screenshot)
   - [4.2 Results with the Test Driver](#42-results-with-the-test-driver)
 - [5. Interpreting the Execution Times](#5-interpreting-the-execution-times)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -253,69 +251,3 @@ For $n = 200{,}000$ this is 19,999,700,001 iterations, about $2.0 \times 10^{10}
 *Table 3. Pop time by number of elements (test driver, same environment as Section 4.2)*
 
 Each time the element count doubles, the time of type 2 grows by 3.87, 4.00, and 3.96 times, about four times each, while type 1 stays near 0 at millisecond resolution. Even for the same queue operation, the direction of the links alone changes the cost of pop from $O(1)$ to $\Theta(n)$, which becomes the difference between $O(n)$ and $O(n^2)$ in a program that repeats the operation $n$ times. A linked queue is therefore implemented as type 1, with the links running from the front toward the rear, as Lecture 6 concludes.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Type 1 | The links run from the front toward the rear; push sets the link of the rear to the new node and pop moves `front` to the next node, both in $O(1)$. |
-| Type 2 | The links run from the rear toward the front; push makes the new node point to the rear in $O(1)$, but pop must find the new front starting at the rear, in $\Theta(n)$. |
-| Returning to an empty queue | Popping the last element must set both `front` and `rear` to `nullptr` so that the next push correctly sees an empty queue. |
-| Boundary cases of type 2 | With one element the node is deleted without the loop; otherwise the link of the new front is set to `nullptr` so that it does not point to the freed node. |
-| pop on an empty queue | It returns `T()` without changing the element count, but the return value alone cannot be distinguished from an actual element. |
-| Execution time | Popping all $n$ elements takes $O(n)$ in type 1 and $O(n^2)$ in type 2, with $(n-1)(n-2)/2$ iterations, which appeared as 1ms versus 16,664ms for 200,000 elements. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Iteration count:** When a type 2 queue holds 1, 2, 3, 4, 5, how many times does the while loop run in one pop, and which node does `prev` point to when the loop ends?
-
-   <details>
-   <summary>Answer</summary>
-
-   `prev` starts at node 5, the rear, and moves to 4, 3, and 2, and it stops because the link of node 2 is node 1, the front. The loop runs $k - 2 = 3$ times, and node 2, which `prev` points to, becomes the new front.
-
-   </details>
-
-2. **Clearing the rear:** If `if (front == nullptr) rear = nullptr;` is removed from pop in type 1, what happens when a one-element queue is popped and then pushed again?
-
-   <details>
-   <summary>Answer</summary>
-
-   After the pop, `front` is `nullptr` but `rear` points to a freed node. The next push sees that `rear` is not `nullptr`, treats the queue as non-empty, and writes the new node into the link of the freed node (use after free). Since `front` is still `nullptr`, the new node can never be popped.
-
-   </details>
-
-3. **One-element type 2 queue:** If pop in type 2 runs only the `else` part without the `front == rear` branch, what happens with one element?
-
-   <details>
-   <summary>Answer</summary>
-
-   `prev` starts at `rear`, the same node as the front. Its link is `nullptr`, which differs from `front`, so `prev` moves to `nullptr`, and the next condition check reads `prev->link`, dereferencing a null pointer.
-
-   </details>
-
-4. **Link of the new front:** What goes wrong if `front->link = nullptr;` is removed from pop in type 2?
-
-   <details>
-   <summary>Answer</summary>
-
-   The link of the new front keeps pointing to the node just freed. The loop of the next pop only looks for the node whose link is the front and never reads the link of the front, so the problem does not show at once, but code that follows the links until `nullptr` (for example, the destructor of the test driver) reads the freed node and frees it again.
-
-   </details>
-
-5. **Predicting the time:** In the same environment as Figure 3, about how long should the pop time of type 2 be with 400,000 elements?
-
-   <details>
-   <summary>Answer</summary>
-
-   The iteration count $(n-1)(n-2)/2$ grows with the square of $n$, so doubling the element count makes the time about four times longer. About four times 16,664ms, around 66,000ms, or a little over a minute, is expected. Type 1 grows linearly with the element count, so it stays around 2ms.
-
-   </details>

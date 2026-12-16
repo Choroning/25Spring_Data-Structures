@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Explain the pointers that each branch of `push` and `pop` changes in the two representations
@@ -24,8 +24,6 @@
 - [8. main](#8-main)
 - [9. Execution Trace](#9-execution-trace)
 - [10. Complexity](#10-complexity)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -282,60 +280,3 @@ With $k$ elements in the queue, the time complexity of each function is as follo
 | Destructor | $O(k)$ | $O(k)$ | It frees each node once, starting where the links start |
 
 *Table 3. Time complexity of each function in the two representations*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| File layout | `Push-and-Pop.cpp` holds the two solution functions, and `Test-Driver.cpp` is the test driver that runs them. |
-| `push` | On an empty queue the new node becomes both front and rear; otherwise type 1 changes the link of the rear and type 2 the link of the new node, and then `rear` moves. |
-| `pop` in type 1 | It copies the data, moves `front` to the next node, frees the original front, and clears `rear` too when the queue becomes empty. |
-| `pop` in type 2 | With one element it frees the node at once; otherwise it finds, starting at the rear, the node whose link is the front, makes it the new front, and cuts its link. |
-| Constructor of `Node<T>` | It sets the link to `nullptr` so that the solution's `push` does not have to set the link of a new end node separately. |
-| Driver | The destructor frees the nodes starting at `front` or `rear` depending on the representation, and `popTime` times only the pops while also checking the first-in, first-out order. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Initial value in the constructor:** If the constructor of `Node<T>` did not initialize the link, in which cases of the solution's `push` would problems arise?
-
-   <details>
-   <summary>Answer</summary>
-
-   The link of the first node pushed onto an empty queue (in both representations) and of the new node attached at the rear in type 1 would hold garbage. Since the link of the rear in type 1 and the link of the front in type 2 must mark the end of the chain, code that follows the links until `nullptr`, such as the destructor, would read an invalid address. The new node in type 2 is unaffected, because line 34 sets its link.
-
-   </details>
-
-2. **Starting point of the destructor:** What happens in type 2 if the destructor always starts at `front`, regardless of the representation?
-
-   <details>
-   <summary>Answer</summary>
-
-   In type 2 the link of `front` is `nullptr`, so the destructor frees only the front node and the loop ends. The other nodes are never freed, and their memory leaks.
-
-   </details>
-
-3. **Measurement range:** Would the results in the table change much if `popTime` also timed the pushes?
-
-   <details>
-   <summary>Answer</summary>
-
-   Not much. Push takes $O(1)$ in both representations, so pushing 200,000 elements takes a few milliseconds. The result for type 1 may grow by a few milliseconds, but the result for type 2 stays almost the same, because the $\Theta(n^2)$ pops dominate it.
-
-   </details>
-
-4. **Tracing the loop:** When a type 2 queue holds 1, 2, 3, 4 and is popped four times, how many times does the while loop run in each pop, and does the total match the formula $(n-1)(n-2)/2$?
-
-   <details>
-   <summary>Answer</summary>
-
-   It runs 2, 1, and 0 times with 4, 3, and 2 elements, and with one element the `front == rear` branch runs without the loop. The total is 3, and for $n = 4$ the formula gives $(4-1)(4-2)/2 = 3$, so they match.
-
-   </details>

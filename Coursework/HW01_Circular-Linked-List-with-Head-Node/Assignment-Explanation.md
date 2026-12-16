@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Describe the structure of a circular linked list with a head node and the shape of the empty list
@@ -28,8 +28,6 @@
 - [5. Questions about the Head Node](#5-questions-about-the-head-node)
   - [5.1 Advantages of a Head Node](#51-advantages-of-a-head-node)
   - [5.2 Head Node at the Front and at the Rear](#52-head-node-at-the-front-and-at-the-rear)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -234,71 +232,3 @@ The answer takes placing the head node at the rear to mean the arrangement in wh
 | Head node at the rear (the answer's reading) | Last node (its link is the first node) | $O(1)$ | $O(1)$ |
 
 *Table 3. Insertion costs depending on where the list pointer points*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Structure of the list | `head` points to a head node that holds no data, the link of the last node points to the head node, and in the empty list the head node points to itself. |
-| `InsertFront` | It makes the new node point to the original first node and then makes the head node point to the new node; swapping the order loses the list. |
-| `InsertRear` | It follows the links from the first node to the node whose link is the head node, links the new node after it, and makes the new node point to the head node. |
-| Empty list | Both functions insert the new node after the head node on the empty list, so neither checks for it separately. |
-| Complexity | `InsertFront` takes $O(1)$, and `InsertRear` takes $O(n)$ because of the loop that finds the last node. |
-| Search position | Like the example screenshots and `Search` in Lecture 3, Section 6.6, positions are counted from 1, and for a repeated value the first position met is returned. |
-| Advantages of a head node | The empty-list branches disappear, the list pointer never changes, and sentinel search and traversal without `NULL` checks become possible. |
-| Position of the head node | If the list pointer points to the head node, rear insertion takes $O(n)$; if it points to the last node, both front and rear insertion take $O(1)$. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Order of the links:** What happens to the list if `head->link = newNode;` runs before `newNode->link = head->link;` in `InsertFront`?
-
-   <details>
-   <summary>Answer</summary>
-
-   Since `newNode->link = head->link;` runs after `head->link` has become the new node, the new node points to itself. Starting from the head node, only the new node is visited over and over, and the original data nodes can no longer be reached, so they disappear from printing and search and their memory is never freed.
-
-   </details>
-
-2. **InsertRear on the empty list:** When `InsertRear(7)` runs on the empty list, give the value of `cur`, the number of loop iterations, and the links afterward.
-
-   <details>
-   <summary>Answer</summary>
-
-   On the empty list `head->link` is `head`, so `cur` is `head`. Since `cur->link` is also `head`, the loop condition is false from the start and the loop runs 0 times. Then `head->link` points to the new node and the link of the new node points to `head`, so the head node and node 7 form one circle.
-
-   </details>
-
-3. **Iteration count:** In the run of Section 4.1, how many times in total does the while loop run during the three calls to `InsertRear`?
-
-   <details>
-   <summary>Answer</summary>
-
-   With $n$ data nodes the loop runs $n - 1$ times. The node counts just before the three calls are 3, 4, and 5, so it runs 2 + 3 + 4 = 9 times.
-
-   </details>
-
-4. **Search result:** Why does searching for 2 in the list 3, 2, 1, 2, 4, 6 print position 2, and what does searching for 6 print?
-
-   <details>
-   <summary>Answer</summary>
-
-   The search compares nodes in turn from the first node and stops at the first 2 it meets, and since positions are counted from 1, it prints 2 for the second node. It never reaches the later 2 (the fourth node). 6 is the sixth node, so the program prints "6 is at the index 6".
-
-   </details>
-
-5. **Pointer to the last node:** In a non-empty circular list whose list pointer `last` points to the last node, write the code for front insertion and rear insertion and explain the difference between them.
-
-   <details>
-   <summary>Answer</summary>
-
-   Front insertion is `newNode->link = last->link; last->link = newNode;`, and rear insertion is the same plus `last = newNode;`, three statements in all. In both cases the new node goes between the last node and the first node; the only difference is whether the new node becomes the last node (whether `last` moves). Neither has a traversal, so both take $O(1)$.
-
-   </details>
